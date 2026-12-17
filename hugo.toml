@@ -1,0 +1,137 @@
+[module]
+  [[module.imports]]
+    path = "github.com/wthouse/scanlines"
+baseURL = "https://blog.homeserverfail.in/"
+locale = "en-us"   # Hugo >= 0.158. On older Hugo this key is IGNORED and the
+                   # site falls back to lang="en" (no region) — use
+                   # languageCode = "en-us" instead if you target < 0.158.
+title = "A Hopeful blog"
+theme = "scanlines"  # Not needed if using Hugo Modules
+ignoreLogs = ['warning-goldmark-raw-html']
+# RSS outputs
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+# Markup configuration
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+    [markup.goldmark.extensions]
+      # Required on the default fontFamily = "glass": Glass TTY VT220 has no
+      # curly quotes or em dashes, so leaving the typographer on makes those
+      # characters fall back to another font mid-sentence.
+      typographer = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+  [markup.highlight]
+    codeFences = true
+    noClasses = false
+    lineNos = true
+    lineNumbersInTable = true
+
+# Navigation menu
+# Note: "Posts" link is auto-hidden in blog homepage mode
+[menus]
+  [[menus.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  [[menus.main]]
+    name = "Posts"
+    url = "/posts/"
+    weight = 2
+  [[menus.main]]
+    name = "Archive"
+    url = "/archive/"
+    weight = 3
+  [[menus.main]]
+    name = "About"
+    url = "/about/"
+    weight = 4
+
+[params]
+  description = "A Weird but informational (hopefully) Blog"
+  author = "Sathya Narayana Bhat"
+
+  # Scanlines theme configuration
+    [params.scanlines]
+    # Color scheme: "amber" (default), "green", "blue", "white"
+    colorScheme = "amber"
+
+    # Homepage style: "blog" (default) or "profile"
+    # "blog"    — site tagline + recent posts
+    # "profile" — profile header + buttons (landing page, nav hidden)
+    homepage = "profile"
+    [params.scanlines.toc]
+      enabled = true
+      collapsible = true        # Collapsible toggle
+      title = "CONTENTS"
+    [params.scanlines.statusLine]
+      enabled = true
+    [params.scanlines.profile]
+        name = "Sathya Narayana Bhat"
+        subtitle = "Devsecops Engineer"
+        # avatar = "/images/avatar.png"  # Optional
+
+    # Buttons shown on profile homepage
+    [[params.scanlines.profile.buttons]]
+        name = "Posts"
+        url = "/posts/"
+    [[params.scanlines.profile.buttons]]
+        name = "About"
+        url = "/about/"
+    [[params.scanlines.profile.buttons]]
+        name = "CV/Resume"
+        url = "https://github.com/Psycho-not0078/Resume-As-Code/releases/download/devops_latest/devops_Sathya_Bhat_Resume_Latest.pdf"
+
+
+    # Favicon path (relative to static folder)
+    favicon = "/favicon.ico"
+
+    # Date format (Go date format string)
+    dateFormat = "2006-01-02"
+
+    # Show reading time on posts
+    showReadingTime = false
+
+    # Show tags on post listings
+    showTags = true
+
+    # Section that holds your posts. The homepage, archive and 404 read from it —
+    # change this if your content lives in e.g. content/articles/.
+    contentSection = "content/posts"
+
+    # Default Open Graph / Twitter share image, used when a page sets no `image`.
+    # Pages with a `summary_large_image` card need this (or a per-page image).
+    ogImage = "/images/og-default.png"
+    [params.scanlines.header]
+      showTitle = true                  # Show site title or ASCII art (default: true)
+      asciiFile = "ascii.txt"  # ASCII art file in static/ (leave empty for plain text title)
+      showBox = true                  # Show border around header (default: true)
+      asciiScale = 1.0                # Multiplier for ASCII art size (1.5 = 50% larger)
+    [params.scanlines.accessibility]
+        highContrast = false      # Boost contrast levels
+        reduceMotion = true      # Disable all animations
+        disableEffects = false    # Turn off all CRT effects entirely
+
+    [params.scanlines.effects]
+        enabled = false           # Master toggle for all effects
+        scanlines = false         # Horizontal scanline overlay
+        scanlineOpacity = 0.4    # 0.0 - 1.0
+        flicker = false          # Screen flicker animation
+        flickerIntensity = 0.15  # 0.0 - 1.0 (0.03 barely visible, 0.15 subtle)
+        vignette = true          # Phosphor edge fade + subtle screen curvature
+        vignetteIntensity = 0.8  # 0.0 - 1.0
+        glow = false             # Text phosphor glow
+        glowIntensity = 0.8      # 0.0 - 2.0
+
+    [params.scanlines.social]
+        github = "Psycho-not0078"
+        linkedin = "sathya-bhat"
+        # steam = ""                 # Custom URL ID
+        email = "contact-me@homeserverfail.in"
+        rss = true
